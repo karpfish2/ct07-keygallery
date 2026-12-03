@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Фото: горы и солнце на скруглённом квадрате (без fillType — на API 23 его нет). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FF0B57D0"
+        android:pathData="M14,2h20a12,12 0 0 1 12,12v20a12,12 0 0 1 -12,12h-20a12,12 0 0 1 -12,-12v-20a12,12 0 0 1 12,-12z" />
+    <path android:fillColor="#FFD3E3FD"
+        android:pathData="M31,11a4.5,4.5 0 1 1 0,9a4.5,4.5 0 1 1 0,-9z" />
+    <path android:fillColor="#FFD3E3FD"
+        android:pathData="M8,37l11,-15l7,9l4,-5l10,11z" />
+</vector>

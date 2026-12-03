@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Весь экран рисует один View, поэтому фон окна не нужен (нет лишнего overdraw). -->
+    <style name="Theme.KeyGallery" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <!-- Плеер: на весь экран, чёрный фон под SurfaceView. -->
+    <style name="Theme.KeyGallery.Video">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
