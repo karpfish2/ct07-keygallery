@@ -1,6 +1,7 @@
 package io.github.keygallery;
 
 import android.content.ContentResolver;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapRegionDecoder;
@@ -12,6 +13,7 @@ import android.graphics.RectF;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
+import android.util.DisplayMetrics;
 
 import java.io.File;
 import java.io.InputStream;
@@ -23,6 +25,7 @@ import java.io.InputStream;
  */
 final class Viewer {
     static final float[] ZOOMS = {1f, 1.5f, 2f, 3f, 4f, 6f};
+    private static final int MAX_SAMPLE = 1024;
 
     private final ContentResolver cr;
     private final Handler io, main = new Handler(Looper.getMainLooper());
@@ -325,10 +328,18 @@ final class Viewer {
         size[1] = o.outHeight;
         boolean swap = it.orientation % 180 != 0;
         float ow = swap ? o.outHeight : o.outWidth, oh = swap ? o.outWidth : o.outHeight;
+        // Экран мог быть ещё 0×0 (внешнее открытие до первой раскладки) — берём размеры дисплея.
+        if (w <= 0 || h <= 0) {
+            DisplayMetrics dm = Resources.getSystem().getDisplayMetrics();
+            w = dm.widthPixels;
+            h = dm.heightPixels;
+        }
+        if (w <= 0 || h <= 0) { w = 240; h = 320; }
         // Берём запас для экрана без статус-бара (полноэкранный режим) — обе стороны ≥ вписанного размера.
         float fit = Math.min(w / ow, h / oh);
+        if (!(fit > 0f)) fit = 1f; // 0/NaN не должны зациклить подбор sample
         int s = 1;
-        while (s * 2 * fit <= 1f) s *= 2;
+        while (s < MAX_SAMPLE && s * 2 * fit <= 1f) s *= 2;
         String mime = o.outMimeType;
         boolean alpha = mime != null && (mime.contains("png") || mime.contains("gif") || mime.contains("webp"));
         Bitmap b = null;

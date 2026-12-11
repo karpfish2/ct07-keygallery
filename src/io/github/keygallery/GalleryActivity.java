@@ -379,13 +379,29 @@ public final class GalleryActivity extends Activity {
         view.screen = GalleryView.S_GRID;
     }
 
-    private void enterViewer(int idx) {
+    private void enterViewer(final int idx) {
         thumbs.cancelPending();
         view.viewIdx = idx;
         view.screen = GalleryView.S_VIEW;
         view.overlay = true;
         setFullscreen(true);
-        viewer.open(view.album.items.get(idx), view.getWidth(), view.getHeight());
+        if (view.getWidth() > 0 && view.getHeight() > 0) {
+            viewer.open(view.album.items.get(idx), view.getWidth(), view.getHeight());
+        } else {
+            // Внешнее VIEW/REVIEW до первой раскладки: не отдаём viewer 0×0.
+            view.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                           int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                    if (right - left <= 0 || bottom - top <= 0) return;
+                    v.removeOnLayoutChangeListener(this);
+                    if (view.screen == GalleryView.S_VIEW && view.album != null
+                            && idx < view.album.items.size()) {
+                        viewer.open(view.album.items.get(idx), right - left, bottom - top);
+                    }
+                }
+            });
+        }
         h.removeCallbacks(hideOverlay);
         h.postDelayed(hideOverlay, 3000);
     }
